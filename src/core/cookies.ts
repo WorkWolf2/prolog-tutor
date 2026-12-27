@@ -13,7 +13,7 @@ export const COOKIE_NAMES = {
 } as const;
 
 export interface UserPrefs {
-  mode?: 'lesson' | 'exam' | 'review' | 'playground';
+  mode?: 'lesson' | 'unified-theory' | 'exam' | 'review' | 'playground';
   activeLessonId?: string;
 }
 

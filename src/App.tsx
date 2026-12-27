@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   BookMarked,
+  FileText,
   BarChart3,
   ClipboardCheck,
   Terminal,
@@ -26,10 +27,11 @@ import { LessonView } from './components/LessonView';
 import { ReviewDashboard } from './components/ReviewDashboard';
 import { ExamExercisesView } from './components/ExamExercisesView';
 import { PrologSandbox } from './components/PrologSandbox';
+import { UnifiedTheoryView } from './components/UnifiedTheoryView';
 import { CookieBanner } from './components/CookieBanner';
 import { loadUserPrefsCookie, saveUserPrefsCookie } from './core/cookies';
 
-type AppMode = 'lesson' | 'exam' | 'review' | 'playground';
+type AppMode = 'lesson' | 'unified-theory' | 'exam' | 'review' | 'playground';
 
 export const App: React.FC = () => {
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
@@ -151,6 +153,14 @@ export const App: React.FC = () => {
           >
             <BookMarked size={16} />
             <span>Percorso di studio</span>
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${mode === 'unified-theory' ? 'nav-item--active' : ''}`}
+            onClick={() => setMode('unified-theory')}
+          >
+            <FileText size={16} />
+            <span>Teoria unificata</span>
           </button>
           <button
             type="button"
@@ -320,6 +330,10 @@ export const App: React.FC = () => {
               });
             }}
           />
+        )}
+
+        {mode === 'unified-theory' && (
+          <UnifiedTheoryView modules={MODULES} lessons={LESSONS} />
         )}
 
         {mode === 'review' && (
